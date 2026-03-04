@@ -14,9 +14,9 @@ This version of the project will not include multiplayer or cooperative gameplay
 
 ### Team Responsibilities
 
-Tóth Bence: Creative Director/Secondary Tester
-Papp Ádám István: Docs Maintainer/Secondary Feature Implementer
-Bárczi Dávid: Coordinator/Secondary Creative Director
-Tar Máté Bence: Tester/Secondary Developer
-Tassy Zsolt: Developer/Secondary Coordinator
-Zoltai Zétény Csongor: Feature Implementer/Secondary Docs Maintainer
+Tóth Bence: [Creative Director/Secondary Tester](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/issues/4)
+Papp Ádám István: [Docs Maintainer/Secondary Feature Implementer](url)
+Bárczi Dávid: [Coordinator/Secondary Creative Director](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/issues/5)
+Tar Máté Bence: [Tester/Secondary Developer](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/issues/3)
+Tassy Zsolt: [Developer/Secondary Coordinator](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/issues/2)
+Zoltai Zétény Csongor: [Feature Implementer/Secondary Docs Maintainer](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/issues/1)
