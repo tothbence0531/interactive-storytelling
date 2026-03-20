@@ -20,3 +20,12 @@ This version of the project will not include multiplayer or cooperative gameplay
 - Tar Máté Bence: [Tester/Secondary Developer](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/issues/3) 
 - Tassy Zsolt: [Developer/Secondary Coordinator](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/issues/2) 
 - Zoltai Zétény Csongor: [Feature Implementer/Secondary Docs Maintainer](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/issues/1) 
+
+### Planned Features
+
+- [Interactive Interface](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/issues/16)
+- [Node-Based Story Engine](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/issues/17)
+- [Node-Specific ASCII Art Gallery](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/issues/18)
+- [Moral-Driven CLI Manipulation](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/issues/19)
+- [Narrative Bookends (Intro & Ending)](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/issues/20)
+- [Secret Terminal Commands (Hidden Cues)](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/issues/21)
