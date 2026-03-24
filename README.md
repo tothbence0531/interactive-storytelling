@@ -31,30 +31,36 @@ This version of the project will not include multiplayer or cooperative gameplay
 - [Secret Terminal Commands (Hidden Cues)](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/issues/21)
 
  ## Priority order of features:
-1. [Interactive Interface](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/issues/16)
+1. [Interactive Interface](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/boards?show=eyJpaWQiOiIxNiIsImZ1bGxfcGF0aCI6Im1lbnlldGVrL2ludGVyYWN0aXZlLXN0b3J5dGVsbGluZyIsImlkIjo1OTc4OH0%3D)
     - The most important feature of the project, the base of the game, without this feature the game would not be playable at all.
     - Must have.
-    - 84 hours.
-2. [Node-Based Story Engine](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/issues/17)
+    - Time cost estimate: 84 hours. -> Developed by 2 people, the estimation came from previous projects made by them.
+    - Value: 30
+2. [Node-Based Story Engine](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/boards?show=eyJpaWQiOiIxNyIsImZ1bGxfcGF0aCI6Im1lbnlldGVrL2ludGVyYWN0aXZlLXN0b3J5dGVsbGluZyIsImlkIjo1OTc4OX0%3D)
     - This is the motor of the game, without this the core mechanics of the game would not be implemented (the interactivity, the moral system, etc.) 
     - Must have.
-    - 124 hours.
-3. [Narrative Bookends (Intro & Ending)](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/issues/20)
+    - Time cost estimate: 124 hours. -> Developed by 2-3 people, the estimated time is more because of the complexity of the feature and we have not worked on such a feature in the past, so it is new to us. 
+    - Value: 30
+3. [Narrative Bookends (Intro & Ending)](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/boards?show=eyJpaWQiOiIyMCIsImZ1bGxfcGF0aCI6Im1lbnlldGVrL2ludGVyYWN0aXZlLXN0b3J5dGVsbGluZyIsImlkIjo1OTc5Nn0%3D)
     - This feature makes the gameplay branched into several posibilities. The game can run without it, but it is important to be implemented. 
     - Must have.
-    - 72 hours.
-4. [Moral-Driven CLI Manipulation](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/issues/19)
+    - Time cost estimate: 72 hours. -> Developed by 2 people, the estimated time is more because creativity takes more time to be perfect for the role.
+    - Value: 30
+4. [Moral-Driven CLI Manipulation](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/boards?show=eyJpaWQiOiIxOSIsImZ1bGxfcGF0aCI6Im1lbnlldGVrL2ludGVyYWN0aXZlLXN0b3J5dGVsbGluZyIsImlkIjo1OTc5NX0%3D)
     - The game is already playable, this feature extends the gameplay experience by adding more depth to the interactivity of the game.
     - Should have.
-    - 72 hours.
-5. [Node-Specific ASCII Art Gallery](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/issues/18)
+    - Time cost estimate: 72 person hours. -> Developed by 2 people, this feature's scope is smaller than the second feature, yet it is a new concept for us aswell. 
+    - Value: 30
+5. [Node-Specific ASCII Art Gallery](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/boards?show=eyJpaWQiOiIxOCIsImZ1bGxfcGF0aCI6Im1lbnlldGVrL2ludGVyYWN0aXZlLXN0b3J5dGVsbGluZyIsImlkIjo1OTc5NH0%3D)
     - This feature adds visuality to the game, which makes it more enjoyable.
     - Could have.
-    - 48 hours.
-6. [Secret Terminal Commands (Hidden Cues)](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/issues/21)
+    - Time cost estimate: 48 person hours. -> Developed by 1 person, the estimation is based on the simplicity of the feature(designing work).
+    - Value: 25
+6. [Secret Terminal Commands (Hidden Cues)](https://git-okt.sed.inf.szte.hu/menyetek/interactive-storytelling/-/boards?show=eyJpaWQiOiIyMSIsImZ1bGxfcGF0aCI6Im1lbnlldGVrL2ludGVyYWN0aXZlLXN0b3J5dGVsbGluZyIsImlkIjo1OTc5OH0%3D)
     - Adding "easter eggs" makes the game more enjoyable.
     - Won't have.
-    - 48 hours.
+    - Time cost estimate: 48 person hours. -> Developed by 2 people, the cost estimation came from that it is not that important to do, yet it will take more effort to make.
+    - Value: 10
 
 ## The priority list:
 We sorted the features based on the dependencies and the playableity of the project. First we have to implement the interface and the engine of the game (1.-2.), without these the game cannot even run. Next we are going to implement the soul of the game (3.), which gives the possibility to have a fully pledged game, we have the branching feature with several possibilities of story outcomes. After this the next in lines are the visual representations, which makes the game more enjoyable (5.-6.) 
