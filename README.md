@@ -60,7 +60,7 @@ This version of the project will not include multiplayer or cooperative gameplay
     - Adding "easter eggs" makes the game more enjoyable.
     - Won't have.
     - Time cost estimate: 48 person hours. -> Developed by 2 people, the cost estimation came from that it is not that important to do, yet it will take more effort to make.
-    - Value: 10
+    - Value: 20
 
 ## The priority list:
 We sorted the features based on the dependencies and the playableity of the project. First we have to implement the interface and the engine of the game (1.-2.), without these the game cannot even run. Next we are going to implement the soul of the game (3.), which gives the possibility to have a fully pledged game, we have the branching feature with several possibilities of story outcomes. After this the next in lines are the visual representations, which makes the game more enjoyable (5.-6.) 
