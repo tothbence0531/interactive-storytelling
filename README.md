@@ -70,3 +70,6 @@ We sorted the features based on the dependencies and the playableity of the proj
  - If a Must have feature is blocked by several issues for at least 10 hours, one of the developer swtiches to the next feature in line.
  - After every milestone demo, we reevaulate the priority list, depending on the current state.
 
+## Project management rules
+ - Issue states: To Do → In Progress → Review → Done
+ - The assignee moves issues to ‘In Progress’ and the reviewer closes them after merge
