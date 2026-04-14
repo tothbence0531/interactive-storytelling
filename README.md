@@ -65,7 +65,6 @@ This version of the project will not include multiplayer or cooperative gameplay
 ## The priority list:
 We sorted the features based on the dependencies and the playableity of the project. First we have to implement the interface and the engine of the game (1.-2.), without these the game cannot even run. Next we are going to implement the soul of the game (3.), which gives the possibility to have a fully pledged game, we have the branching feature with several possibilities of story outcomes. After this the next in lines are the visual representations, which makes the game more enjoyable (5.-6.) 
 
-
 ## Contingency rules:
  - If a Must have feature is blocked by several issues for at least 10 hours, one of the developer swtiches to the next feature in line.
  - After every milestone demo, we reevaulate the priority list, depending on the current state.
@@ -79,7 +78,20 @@ We sorted the features based on the dependencies and the playableity of the proj
 ## Project Structure
  - Our team chose this structure since we will be developing our project in Java and for that language the recommended structure is the MVC model. 
  - We believe it is a well thought out base to follow that we can use to our advantage to be able to separate the code and navigate in it easily.
- - Our members have used this structure before.
+ - Our members have used this structure before. 
+
+## Folder description
+ - assets - Visual elements e.g.: ASCII art
+ - controllers - Response, wrapper of service
+ - daos - Database calls functions categorized by use case
+ - documentation - Documentation about the project
+ - models - Custom interface holder
+ - scripts - Utility files containing additional logic
+ - services - Business logic
+ - views - UI, what the user sees and can interact with
+ - wireframes - Screenshots about the UI  
+
+The structure may evolve based on the depth of the logic that will change overtime by extracting certain code parts in directories.
 
 ## Definition of Done
 
