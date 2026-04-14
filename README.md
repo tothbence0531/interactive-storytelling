@@ -73,3 +73,9 @@ We sorted the features based on the dependencies and the playableity of the proj
 ## Project management rules
  - Issue states: To Do → In Progress → Review → Done
  - The assignee moves issues to ‘In Progress’ and the reviewer closes them after merge
+
+
+## Project Structure
+ - Our team chose this structure since we will be developing our project in Java and for that language the recommended structure is the MVC model. 
+ - We believe it is a well thought out base to follow that we can use to our advantage to be able to separate the code and navigate in it easily.
+ - Our members have used this structure before.
