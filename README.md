@@ -73,9 +73,39 @@ We sorted the features based on the dependencies and the playableity of the proj
 ## Project management rules
  - Issue states: To Do → In Progress → Review → Done
  - The assignee moves issues to ‘In Progress’ and the reviewer closes them after merge
-
+ - Issue titles are short and understandable, mostly differentiated by labels e.g. feature, bug,...
+ - Bug and refactor issues have a prefix e.g. Bug#123 or Refactor#234, bugs start at 100, refactor issues start at 200, increments with each new issue
 
 ## Project Structure
  - Our team chose this structure since we will be developing our project in Java and for that language the recommended structure is the MVC model. 
  - We believe it is a well thought out base to follow that we can use to our advantage to be able to separate the code and navigate in it easily.
  - Our members have used this structure before.
+
+## Definition of Done
+
+### 1. Code Completeness
+ - Functionality: The feature or task should be fully implemented and functional according to the specifications outlined in the issue.
+ - Code Quality: Code is written according to team guidelines and is clean, maintainable, and readable. Comments and documentation are included where necessary.
+ - No Critical Bugs: The feature must be free of major bugs that affect gameplay. Minor bugs or improvements may be deferred to future sprints or as part of refactoring.
+
+### 2. Testing
+ - Unit Tests: Unit tests are written and pass successfully for all relevant components. The code is tested in isolation to ensure expected behavior.
+ - Integration Tests: The feature works as expected when integrated with the entire system. There is no unexpected interference with other features or components.
+ - Manual Testing: The feature is manually tested by the development or testing team to ensure it works in a real gameplay scenario.
+ - Edge Cases: Edge cases and unusual conditions are tested to ensure stability under unexpected situations.
+ - Moral Choices Testing: For branching decisions, the impact of choices should be tracked and the system correctly adapts to the player's decisions.
+
+### 3. Documentation
+ - Technical Documentation: Detailed technical documentation, including explanations for complex parts of the code, is updated to reflect the changes.
+ - User Documentation: If necessary, basic instructions on how to use the feature are provided to the user in a simple and clear manner.
+ - Readme/Release Notes: Changes and features are updated in the README file or release notes, including versioning, new additions, and important changes.
+
+### 4. Feature Requirements
+ - Complete Implementation: The feature matches all defined requirements as specified in the issue or task description, including any potential edge cases.
+ - No Unfinished Work: No incomplete features or code should be merged. If a feature cannot be fully completed in the current sprint or cycle, it is clearly marked with a reason and carried over to the next iteration.
+ - Interface & Usability: The interface is intuitive, and the user experience is smooth. This includes both the UI and the interactive flow of the game.
+
+### 5. Approval & Code Review
+ - Peer Review: The code has been reviewed by at least one other developer and feedback has been incorporated.
+ - Merge Ready: The feature is ready to be merged into the main branch without conflicts. Any merge conflicts are resolved before completion.
+ - Approval: The feature is approved by the relevant stakeholders and is confirmed to meet the desired quality standards.
