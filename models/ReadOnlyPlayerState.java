@@ -1,0 +1,5 @@
+public interface ReadOnlyPlayerState {
+    int getHumanity();
+    int getViolence();
+    int getTruth();
+}
