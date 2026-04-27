@@ -3,6 +3,7 @@ package controllers;
 import java.util.Scanner;
 import services.CliService;
 
+
 public class CliController {
     private final Scanner scanner;
     private final CliService cliService;
@@ -15,9 +16,18 @@ public class CliController {
     public void start() {
         while (true) {
             System.out.print("> ");
+            
             String input = scanner.nextLine();
             
             cliService.handleInput(input);
+            
+            try {
+                while (System.in.available() > 0) {
+                    System.in.read();
+                }
+            } catch (Exception e) {
+                
+            }
         }
     }
 }

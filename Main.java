@@ -2,6 +2,7 @@ import java.util.Scanner;
 
 import controllers.CliController;
 import services.CliService;
+import utils.TypeWriterEffect;
 
 public class Main {
   public static void main(String[] args) {
@@ -9,12 +10,15 @@ public class Main {
     
     CliController cliController = createController();
     cliController.start();
+    
+
   }
 
   private static CliController createController() {
         Scanner scanner = new Scanner(System.in);
-        CliService cliService = new CliService();
+        TypeWriterEffect typeWriterEffect = new TypeWriterEffect();
+        CliService cliService = new CliService(typeWriterEffect);
 
         return new CliController(scanner, cliService);
-    }
+  }
 }
