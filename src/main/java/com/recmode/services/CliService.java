@@ -1,24 +1,34 @@
 package services;
 
+import models.PlayerState;
 import scripts.ScriptManager;
 import views.HelpView;
 import utils.TypeWriterEffect;
 
 public class CliService {
+
     private final ScriptManager scriptManager;
     private final TypeWriterEffect typeWriterEffect;
+    private final NodeEngine nodeEngine;
 
     public CliService(TypeWriterEffect tWE) {
         typeWriterEffect = tWE;
 
-        HelpView helpView = new HelpView();
+        // Create PlayerState and NodeEngine
+        PlayerState playerState = new PlayerState();
+        nodeEngine = new NodeEngine(playerState);
 
+        // Connect services
+        HelpView helpView     = new HelpView();
         ExitService exitService = new ExitService();
         HelpService helpService = new HelpService(helpView);
-        ListService listService = new ListService();
-        OpenService openService = new OpenService();
+        ListService listService = new ListService(nodeEngine);
+        OpenService openService = new OpenService(nodeEngine, typeWriterEffect);
 
         scriptManager = new ScriptManager(exitService, helpService, listService, openService);
+
+        // At start open first node
+        openService.openNode(null);
     }
 
     public boolean isTWEPrinting() {
@@ -31,9 +41,15 @@ public class CliService {
             return;
         }
 
-        String[] tokens = input.trim().split("\\s+", 2);
-        String command = tokens[0].toLowerCase();
-        String[] args = tokens.length > 1 ? new String[]{tokens[1]} : new String[0];
+        String[] tokens  = input.trim().split("\\s+", 2);
+        String command   = tokens[0].toLowerCase();
+        String[] args    = tokens.length > 1 ? new String[]{tokens[1]} : new String[0];
+
+        // If number is given as an answer choice is made
+        if (command.matches("\\d+")) {
+            handleChoiceInput(Integer.parseInt(command));
+            return;
+        }
 
         if (!scriptManager.hasCommand(command)) {
             typeWriterEffect.print("Error: Unknown command '" + command + "'. Type 'help' to list available commands.");
@@ -41,5 +57,25 @@ public class CliService {
         }
 
         scriptManager.executeCommand(command, args);
+    }
+
+    // ── Private ──────────────────────────────────────────────────────────────
+
+    private void handleChoiceInput(int choiceNumber) {
+        if (nodeEngine.isGameOver()) {
+            typeWriterEffect.print("The story has ended. Type 'exit' to leave.");
+            return;
+        }
+
+        boolean success = nodeEngine.makeChoice(choiceNumber);
+
+        if (!success) {
+            int max = nodeEngine.getCurrentNode().getChoices().size();
+            typeWriterEffect.print("Invalid choice. Please enter a number between 1 and " + max + ".");
+            return;
+        }
+
+        // Show new node after successful choice
+        new OpenService(nodeEngine, typeWriterEffect).openNode(null);
     }
 }
