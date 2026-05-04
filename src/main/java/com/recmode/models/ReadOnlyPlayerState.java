@@ -1,3 +1,5 @@
+package models;
+
 public interface ReadOnlyPlayerState {
     int getHumanity();
     int getViolence();

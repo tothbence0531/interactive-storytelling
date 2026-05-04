@@ -11,6 +11,6 @@ public class List implements Script {
 
     @Override
     public void execute(String[] args) {
-        listService.listRecoverableFiles();
+        listService.listNodes();
     }
 }

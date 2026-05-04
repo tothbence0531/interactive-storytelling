@@ -1,0 +1,37 @@
+package scripts;
+
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Set;
+import java.util.Map;
+
+import services.ExitService;
+import services.HelpService;
+import services.ListService;
+import services.OpenService;
+
+public class ScriptManager {
+    private final Map<String, Script> commands = new HashMap<>();
+
+    public ScriptManager(ExitService exitService, HelpService helpService, ListService listService, OpenService openService) {
+        commands.put("help", new Help(helpService));
+        commands.put("list", new List(listService));
+        commands.put("open", new Open(openService));
+        commands.put("exit", new Exit(exitService));
+    }
+
+    public boolean hasCommand(String command) {
+        return commands.containsKey(command);
+    }
+
+    public void executeCommand(String command, String[] args) {
+        Script script = commands.get(command);
+        if (script != null) {
+            script.execute(args);
+        }
+    }
+
+    public Set<String> getAvailableCommands() {
+        return Collections.unmodifiableSet(commands.keySet());
+    }
+}

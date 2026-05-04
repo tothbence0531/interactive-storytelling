@@ -44,23 +44,25 @@ public class ListService {
             String titleColor;
 
             if (isCurrent) {
-                prefix = YELLOW + "[→]" + RESET;
+                prefix = YELLOW + "[+]" + " (" + nodeId + ")" + RESET;
                 titleColor = YELLOW;
             } else if (visited && choiceMade != null) {
-                prefix = GREEN + "[✓]" + RESET;
+                prefix = GREEN + "[-]"+ " (" + nodeId + ")" + RESET;
                 titleColor = GREEN;
-            } else if (visited) {
-                // Visited, no choice yet
-                prefix = YELLOW + "[→]" + RESET;
-                titleColor = YELLOW;
+            // } else if (visited) {
+            //     // Visited, no choice yet
+            //     prefix = YELLOW + "[...]" + RESET;
+            //     titleColor = YELLOW;
             } else {
                 // Not yet visited
-                prefix = DIM + "   " + RESET;
-                titleColor = DIM;
+                // prefix = DIM + "   " + RESET;
+                // titleColor = DIM;
+
+                continue;
             }
 
             String indexStr = String.format("%02d", index);
-            String title = visited ? node.getTitle() : "???";
+            String title = node.getTitle();
 
             String line = String.format("  %s %s - %s%s%s",
                 prefix, indexStr, titleColor, title, RESET);
@@ -73,7 +75,7 @@ public class ListService {
             }
 
             if (isCurrent) {
-                System.out.print(YELLOW + "   ← current" + RESET);
+                System.out.print(YELLOW + "   <- current" + RESET);
             }
 
             System.out.println();

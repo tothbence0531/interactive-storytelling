@@ -13,13 +13,13 @@ public class StoryNode {
     private final int violenceDelta;
     private final int truthDelta;
 
-    public StoryNode(String id, String title, String text, String asciiArt, List<Choide> choices, int humanityDelta, int violenceDelta, int truthDelta) {
+    public StoryNode(String id, String title, String text, String asciiArt, List<Choice> choices, int humanityDelta, int violenceDelta, int truthDelta) {
         this.id = id;
         this.title = title;
         this.text = text;
         this.asciiArt = asciiArt;
         this.choices = Collections.unmodifiableList(choices);
-        this. humanityDelta = humanityDelta;
+        this.humanityDelta = humanityDelta;
         this.violenceDelta = violenceDelta;
         this.truthDelta = truthDelta;
     }
@@ -60,7 +60,7 @@ public class StoryNode {
         return this.violenceDelta;
     }
 
-    public int get truthDelta() {
+    public int getTruthDelta() {
         return this.truthDelta;
     }
 }

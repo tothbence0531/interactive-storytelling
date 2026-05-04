@@ -27,15 +27,15 @@ public class Choice {
         return this.nextNodeId;
     }
 
-    public int humanityDelta() {
+    public int getHumanityDelta() {
         return this.humanityDelta;
     }
 
-    public int violenceDelta() {
+    public int getViolenceDelta() {
         return this.violenceDelta;
     }
 
-    public truthDelta() {
+    public int getTruthDelta() {
         return this.truthDelta;
     }
 }
