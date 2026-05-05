@@ -111,6 +111,8 @@ import java.util.Map;
         StoryNode next = nodes.get(nextId);
         if (next != null && next.isEndingNode()) {
             applyNodeDeltas(next);
+            String resolvedEnding = resolveEnding(nextId, playerState);
+            currentNodeId = resolvedEnding;
         }
  
         return true;
@@ -129,4 +131,21 @@ import java.util.Map;
         playerState.incrementViolence(choice.getViolenceDelta());
         playerState.incrementTruth(choice.getTruthDelta());
     }
+
+    private String resolveEnding(String chosenEndingId, PlayerState ps) {
+    int h = ps.getHumanity();
+    int v = ps.getViolence();
+    int t = ps.getTruth();
+
+    switch (chosenEndingId) {
+        case "ending_good":
+            return h >= 3 ? "ending_good" : "ending_moderate";
+        case "ending_villain":
+            return v >= 3 ? "ending_villain" : "ending_moderate";
+        case "ending_bad":
+            return (h + v + t) < 0 ? "ending_bad" : "ending_moderate";
+        default:
+            return "ending_moderate";
+    }
+}
 }
