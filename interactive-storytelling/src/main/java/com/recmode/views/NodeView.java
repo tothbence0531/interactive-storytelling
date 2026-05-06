@@ -77,7 +77,7 @@ public class NodeView {
       System.out.println(prefix + choice.getText() + RESET);
     }
     System.out.println();
-    System.out.println(DIM + "  [ read-only - open 'current' to continue ]" + RESET);
+    System.out.println(DIM + "  [ read-only - enter 'open' to continue ]" + RESET);
     System.out.println();
   }
 
