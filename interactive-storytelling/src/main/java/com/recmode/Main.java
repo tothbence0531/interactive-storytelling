@@ -8,7 +8,7 @@ import com.recmode.utils.TypeWriterEffect;
 
 public class Main {
   public static void main(String[] args) {
-    com.recmode.views.IntroSequence.run();
+    com.recmode.views.IntroSequenceView.run();
     
     CliController cliController = createController();
     cliController.start();
