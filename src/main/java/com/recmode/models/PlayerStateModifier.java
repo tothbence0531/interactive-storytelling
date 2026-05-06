@@ -1,3 +1,5 @@
+package models;
+
 public interface PlayerStateModifier {
     void setHumanity(int humanity);
     void setViolence(int violence);

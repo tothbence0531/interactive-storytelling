@@ -1,3 +1,5 @@
+package models;
+
 public class PlayerState implements ReadOnlyPlayerState, PlayerStateModifier {
     private int humanity;
     private int violence;

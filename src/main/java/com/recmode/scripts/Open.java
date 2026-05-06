@@ -11,7 +11,7 @@ public class Open implements Script {
 
     @Override
     public void execute(String[] args) {
-        String fileName = args.length > 0 ? args[0] : "";
-        openService.openFile(fileName);
+        String nodeId = args.length > 0 ? args[0] : "";
+        openService.openNode(nodeId);
     }
 }
