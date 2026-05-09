@@ -108,7 +108,7 @@ public class IntroSequenceView {
     System.out.println(BOLD + RED + "  System has failed to start properly, entering recovery mode..." + RESET);
     System.out.println(BOLD + RED + SEP + RESET);
     System.out.println();
-    sleep(600);
+    sleep(3000);
   }
 
   private static void printHelp() {
@@ -124,7 +124,7 @@ public class IntroSequenceView {
     System.out.println();
     System.out.println(DIM + "  Type a number to make a choice when prompted." + RESET);
     System.out.println();
-    sleep(400);
+    sleep(2000);
   }
 
   /** Silent sleep helper. */
