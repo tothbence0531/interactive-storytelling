@@ -153,14 +153,14 @@ public class NodeEngineService {
         int t = ps.getTruth();
 
         switch (chosenEndingId) {
-            case "ending_good":
-                return h >= 3 ? "ending_good" : "ending_moderate";
-            case "ending_villain":
-                return v >= 3 ? "ending_villain" : "ending_moderate";
-            case "ending_bad":
-                return (h + v + t) < 0 ? "ending_bad" : "ending_moderate";
+            case "frag_eg.txt":
+                return h >= 3 ? "frag_eg.txt" : "frag_ev.txt";
+            case "frag_ev.txt":
+                return v >= 3 ? "frag_ev.txt" : "frag_eg.txt";
+            case "frag_eb.txt":
+                return (h + v + t) < 0 ? "frag_eb.txt" : "frag_evb.txt";
             default:
-                return "ending_moderate";
+                return "frag_eb.txt";
         }
     }
 }
