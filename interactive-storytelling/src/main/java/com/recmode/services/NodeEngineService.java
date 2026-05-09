@@ -13,6 +13,7 @@ import java.util.Map;
 public class NodeEngineService {
     private final Map<String, StoryNode> nodes;
     private final PlayerState playerState;
+    private final EndingEvaluator endingEvaluator;
 
     private String currentNodeId;
     private String viewingNodeId;  
@@ -22,6 +23,7 @@ public class NodeEngineService {
     public NodeEngineService(PlayerState playerState) {
         this.nodes = StoryNodeRepository.loadNodes();
         this.playerState = playerState;
+        this.endingEvaluator = new EndingEvaluator();
         this.currentNodeId = StoryNodeRepository.getStartNodeId();
         visitHistory.put(currentNodeId, null); // At the first node there is no visited node
     }
@@ -147,20 +149,7 @@ public class NodeEngineService {
         playerState.incrementTruth(choice.getTruthDelta());
     }
 
-    private String resolveEnding(String chosenEndingId, PlayerState ps) {
-        int h = ps.getHumanity();
-        int v = ps.getViolence();
-        int t = ps.getTruth();
-
-        switch (chosenEndingId) {
-            case "ending_good":
-                return h >= 3 ? "ending_good" : "ending_moderate";
-            case "ending_villain":
-                return v >= 3 ? "ending_villain" : "ending_moderate";
-            case "ending_bad":
-                return (h + v + t) < 0 ? "ending_bad" : "ending_moderate";
-            default:
-                return "ending_moderate";
-        }
+    private String resolveEnding(String hintedEndingId, PlayerState ps) {
+        return endingEvaluator.evaluate(hintedEndingId, ps);
     }
 }
