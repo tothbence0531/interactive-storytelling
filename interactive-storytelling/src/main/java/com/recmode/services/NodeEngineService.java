@@ -15,18 +15,20 @@ public class NodeEngineService {
     private final PlayerState playerState;
 
     private String currentNodeId;
-    private String viewingNodeId;  
+    private String viewingNodeId;
 
     private final Map<String, String> visitHistory = new LinkedHashMap<>();
+
+    private final RandomEventService randomEventService = new RandomEventService();
 
     public NodeEngineService(PlayerState playerState) {
         this.nodes = StoryNodeRepository.loadNodes();
         this.playerState = playerState;
         this.currentNodeId = StoryNodeRepository.getStartNodeId();
-        visitHistory.put(currentNodeId, null); // At the first node there is no visited node
+        visitHistory.put(currentNodeId, null);
     }
 
-    
+
     // ── Queries ────────────────────────────────────────────────────────
 
     public StoryNode getCurrentNode() {
@@ -88,7 +90,7 @@ public class NodeEngineService {
         viewingNodeId = nodeId;
         return true;
     }
-    
+
     /**
      * Makes a decision on the current node
      * @param choiceIndex 1-based index (what the player sees)
@@ -129,7 +131,11 @@ public class NodeEngineService {
         }
 
         // Reset viewing after choice
-        viewingNodeId = null; 
+        viewingNodeId = null;
+
+        // Fire random event after choice (before next node renders)
+        randomEventService.trigger(playerState);
+
         return true;
     }
 
