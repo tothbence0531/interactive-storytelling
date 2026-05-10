@@ -29,7 +29,7 @@ public class NodeView {
       System.out.println();
     }
 
-    typeWriterEffect.print("  " + node.getText().replace("\n", "\n  "), 0);
+    typeWriterEffect.print("  " + node.getText().replace("\n", "\n  "), 35);
     System.out.println();
 
     if (node.isEndingNode()) {
