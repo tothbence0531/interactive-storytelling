@@ -70,7 +70,10 @@ public class NodeEngineService {
 
     public boolean isGameOver() {
         StoryNode current = getCurrentNode();
-        return current != null && current.isEndingNode();
+        if (current == null) {
+            return true;
+        }
+        return current.isEndingNode();
     }
 
     public PlayerState getPlayerState() {
@@ -124,6 +127,12 @@ public class NodeEngineService {
         if (next != null && next.isEndingNode()) {
             applyNodeDeltas(next);
             String resolvedEnding = resolveEnding(nextId, playerState);
+            if (!nodes.containsKey(resolvedEnding)) {
+                System.err.println(
+                        "[NodeEngine] EndingEvaluator returned unknown node id \"" + resolvedEnding
+                                + "\"; staying on \"" + nextId + "\". Check endings.properties.");
+                resolvedEnding = nextId;
+            }
             currentNodeId = resolvedEnding;
             if (!visitHistory.containsKey(resolvedEnding)) {
                 visitHistory.put(resolvedEnding, null);

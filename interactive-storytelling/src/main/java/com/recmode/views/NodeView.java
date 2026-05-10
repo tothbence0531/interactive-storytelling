@@ -24,15 +24,25 @@ public class NodeView {
     System.out.println(TextStyles.DIM + TextStyles.GREEN + TextStyles.SEP + TextStyles.RESET);
     System.out.println();
 
-    if (node.getAsciiArt() != null && !node.getAsciiArt().isBlank()) {
-      System.out.println(TextStyles.DIM + node.getAsciiArt() + TextStyles.RESET);
+      boolean ending = node.isEndingNode();
+      String ascii = node.getAsciiArt() == null ? null : node.getAsciiArt().strip();
+
+      // mid-story nodes: art above body. Ending nodes: art after body so it stays visible at the end.
+      if (!ending && ascii != null && !ascii.isBlank()) {
+          System.out.println(TextStyles.DIM + ascii + TextStyles.RESET);
+
       System.out.println();
     }
 
     typeWriterEffect.print("  " + node.getText().replace("\n", "\n  "), 35);
     System.out.println();
 
-    if (node.isEndingNode()) {
+      if (ending && ascii != null && !ascii.isBlank()) {
+          System.out.println(TextStyles.DIM + TextStyles.CYAN + ascii.replace("\n", "\n  ") + TextStyles.RESET);
+          System.out.println();
+      }
+
+      if (ending) {
       displayEnding();
       return;
     }

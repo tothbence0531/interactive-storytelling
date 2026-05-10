@@ -3,6 +3,10 @@ package com.recmode.views;
 /** Boot-up sequence that imitates an OS starting up. */
 public class IntroSequenceView {
 
+    private static final String PROP_SKIP_INTRO = "story.skipIntro";
+    private static final String PROP_FAST_INTRO = "story.fastIntro";//delete this after testing
+
+
   // ANSI color codes
   private static final String RESET = "\u001B[0m";
   private static final String GREEN = "\u001B[32m";
@@ -38,6 +42,11 @@ public class IntroSequenceView {
   private static final int LABEL_WIDTH = 52;
 
   public static void run() {
+
+      if (Boolean.parseBoolean(System.getProperty(PROP_SKIP_INTRO, "false"))) {
+          return;
+      }//delete this after testing
+
     clearTerminal();
     printBootHeader();
     printBootLog();
@@ -129,6 +138,11 @@ public class IntroSequenceView {
 
   /** Silent sleep helper. */
   private static void sleep(int ms) {
+
+      if (Boolean.parseBoolean(System.getProperty(PROP_FAST_INTRO, "false"))) {
+          return;
+      }//delet this after testing
+
     try { 
       Thread.sleep(ms);
     } catch (InterruptedException e) {
