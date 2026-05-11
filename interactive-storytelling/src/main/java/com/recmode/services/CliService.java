@@ -81,7 +81,12 @@ public class CliService {
 
         boolean success = nodeEngine.makeChoice(choiceNumber);
         if (!success) {
-            int max = nodeEngine.getCurrentNode().getChoices().size();
+            var cur = nodeEngine.getCurrentNode();
+            if (cur == null) {
+                typeWriterEffect.print("The story has ended. Type 'exit' to leave.");
+                return;
+            }
+            int max = cur.getChoices().size();
             typeWriterEffect.print("Invalid choice. Please enter a number between 1 and " + max + ".");
             return;
         }

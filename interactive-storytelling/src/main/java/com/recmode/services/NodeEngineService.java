@@ -13,6 +13,7 @@ import java.util.Map;
 public class NodeEngineService {
     private final Map<String, StoryNode> nodes;
     private final PlayerState playerState;
+    private final EndingEvaluator endingEvaluator;
 
     private String currentNodeId;
     private String viewingNodeId;  
@@ -22,6 +23,7 @@ public class NodeEngineService {
     public NodeEngineService(PlayerState playerState) {
         this.nodes = StoryNodeRepository.loadNodes();
         this.playerState = playerState;
+        this.endingEvaluator = new EndingEvaluator();
         this.currentNodeId = StoryNodeRepository.getStartNodeId();
         visitHistory.put(currentNodeId, null); // At the first node there is no visited node
     }
@@ -68,7 +70,10 @@ public class NodeEngineService {
 
     public boolean isGameOver() {
         StoryNode current = getCurrentNode();
-        return current != null && current.isEndingNode();
+        if (current == null) {
+            return true;
+        }
+        return current.isEndingNode();
     }
 
     public PlayerState getPlayerState() {
@@ -122,6 +127,12 @@ public class NodeEngineService {
         if (next != null && next.isEndingNode()) {
             applyNodeDeltas(next);
             String resolvedEnding = resolveEnding(nextId, playerState);
+            if (!nodes.containsKey(resolvedEnding)) {
+                System.err.println(
+                        "[NodeEngine] EndingEvaluator returned unknown node id \"" + resolvedEnding
+                                + "\"; staying on \"" + nextId + "\". Check endings.properties.");
+                resolvedEnding = nextId;
+            }
             currentNodeId = resolvedEnding;
             if (!visitHistory.containsKey(resolvedEnding)) {
                 visitHistory.put(resolvedEnding, null);
@@ -147,20 +158,7 @@ public class NodeEngineService {
         playerState.incrementTruth(choice.getTruthDelta());
     }
 
-    private String resolveEnding(String chosenEndingId, PlayerState ps) {
-        int h = ps.getHumanity();
-        int v = ps.getViolence();
-        int t = ps.getTruth();
-
-        switch (chosenEndingId) {
-            case "frag_eg.txt":
-                return h >= 3 ? "frag_eg.txt" : "frag_ev.txt";
-            case "frag_ev.txt":
-                return v >= 3 ? "frag_ev.txt" : "frag_eg.txt";
-            case "frag_eb.txt":
-                return (h + v + t) < 0 ? "frag_eb.txt" : "frag_evb.txt";
-            default:
-                return "frag_eb.txt";
-        }
+    private String resolveEnding(String hintedEndingId, PlayerState ps) {
+        return endingEvaluator.evaluate(hintedEndingId, ps);
     }
 }
