@@ -4,6 +4,7 @@ import com.recmode.models.PlayerState;
 import com.recmode.scripts.ScriptManager;
 import com.recmode.views.HelpView;
 import com.recmode.views.NodeView;
+import com.recmode.views.WhoAmIView;
 import com.recmode.utils.TypeWriterEffect;
 
 public class CliService {
@@ -12,6 +13,7 @@ public class CliService {
     private final TypeWriterEffect typeWriterEffect;
     private final NodeEngineService nodeEngine;
     private final NodeView nodeView;
+    private final ListService listService;  
 
     public CliService(TypeWriterEffect tWE) {
         typeWriterEffect = tWE;
@@ -23,17 +25,20 @@ public class CliService {
         // Create NodeView
         nodeView = new NodeView(typeWriterEffect);
 
+        WhoAmIView whoAmIView = new WhoAmIView();
+
         // Connect services
         HelpView helpView     = new HelpView();
         ExitService exitService = new ExitService();
         HelpService helpService = new HelpService(helpView);
-        ListService listService = new ListService(nodeEngine);
+        WhoAmIService whoAmIService = new WhoAmIService(whoAmIView);
+        listService = new ListService(nodeEngine);
         OpenService openService = new OpenService(nodeEngine, nodeView);
 
-        scriptManager = new ScriptManager(exitService, helpService, listService, openService);
+        scriptManager = new ScriptManager(exitService, helpService, whoAmIService, listService, openService);
 
         // At start open first node
-        openService.openNode(null);
+        //openService.openNode(null);
     }
 
     public boolean isTWEPrinting() {
@@ -41,6 +46,7 @@ public class CliService {
     }
 
     public void handleInput(String input) {
+
         if (input == null || input.isBlank()) {
             typeWriterEffect.print("Error: Empty command. Type 'help' to list available commands.");
             return;
@@ -74,9 +80,13 @@ public class CliService {
 
         // If not viewing current node, show message
         if (!nodeEngine.isViewingCurrent()) {
-        typeWriterEffect.print("You have already made a choice here. Type 'open' to continue your journey.");
-        return;
-    }
+            if (!nodeEngine.isGameStarted()) {
+                typeWriterEffect.print("Type 'open' to start.");
+            } else {
+                typeWriterEffect.print("You have already made a choice here. Type 'open' to continue your journey.");
+            }
+            return;
+        }
 
 
         boolean success = nodeEngine.makeChoice(choiceNumber);
@@ -92,6 +102,7 @@ public class CliService {
         }
 
         // Show new node after successful choice
-        new OpenService(nodeEngine, nodeView).openNode(null);
+        //new OpenService(nodeEngine, nodeView).openNode(null); // ha ezt kikommentelem barmeddig lehet valasztgatni ugyanannal a node-nal
+        listService.listNodes();
     }
 }

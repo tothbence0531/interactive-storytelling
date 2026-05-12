@@ -22,6 +22,10 @@ public class NodeEngineService {
 
     private final RandomEventService randomEventService = new RandomEventService();
 
+    private boolean currentNodeOpened = false;
+
+    private boolean gameStarted = false;
+
     public NodeEngineService(PlayerState playerState) {
         this.nodes = StoryNodeRepository.loadNodes();
         this.playerState = playerState;
@@ -42,6 +46,8 @@ public class NodeEngineService {
     }
 
     public boolean isViewingCurrent() {
+        if (!gameStarted) return false;
+        if (!currentNodeOpened) return false;
         return viewingNodeId == null || viewingNodeId.equals(currentNodeId);
     }
 
@@ -55,6 +61,15 @@ public class NodeEngineService {
 
     public boolean nodeExists(String id) {
         return nodes.containsKey(id);
+    }
+
+    public void setCurrentNodeOpened(boolean value) {
+        currentNodeOpened = value;
+        if (value) gameStarted = true; 
+    }
+
+    public boolean isGameStarted() {
+        return gameStarted;
     }
 
     // In order
@@ -147,6 +162,7 @@ public class NodeEngineService {
         // Fire random event after choice (before next node renders)
         randomEventService.trigger(playerState);
 
+        currentNodeOpened = false;  
         return true;
     }
 
