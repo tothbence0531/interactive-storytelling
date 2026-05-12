@@ -25,4 +25,6 @@ out/
 *.class
 *.iml
 
+*target/
+
 # End of https://www.toptal.com/developers/gitignore/api/visualstudiocode
