@@ -16,12 +16,11 @@ public class RandomEventService {
         // }
 
         int morality = state.getHumanity() - state.getViolence();
-        int truth = state.getTruth();
 
         double chance = computeChance(morality);
         if (random.nextDouble() >= chance) return;
 
-        pickEvent(morality, truth);
+        pickEvent(morality);
     }
 
     private double computeChance(int morality) {
@@ -31,49 +30,57 @@ public class RandomEventService {
         return 0.20;
     }
 
-    private void pickEvent(int morality, int truth) {
+    private void pickEvent(int morality) {
 
-        // DEBUG
+
+        int threshold = -2;
+        
         // if (true) {
-        //     new MemoryDumpEventView().execute();
+        //     //new AsciiBrainEventView().execute();
+        //     //Sleep.run(2000);
+        //     //new MemoryDumpEventView().execute();
+        //     //Sleep.run(2000);
+        //     //new BrainTeaseEventView().execute();
+        //     //Sleep.run(2000);
+        //     //new BreathingEventView().execute();
+        //     //Sleep.run(2000);
+        //     //new DeviceNameEventView().execute();
+        //     //Sleep.run(2000);
+        //     //new GlitchEventView().execute();
+        //     //Sleep.run(2000);
+        //     //new HeartbeatEventView().execute();
+        //     //Sleep.run(2000);
+        //     //new SchizophreniaEventView().execute();
+        //     //Sleep.run(2000);
+        //     //new WhisperEventView().execute();
+        //     //Sleep.run(2000);
+        //     //new FakeCrashEventView().execute();
+        //     //Sleep.run(2000);
+
         //     return;
         // }
 
-        // Extrém truth: mindig brain event
-        if (Math.abs(truth) >= 3) {
-            if (random.nextBoolean()) new BrainTeaseEventView().execute();
-            else new AsciiBrainEventView().execute();
-            return;
-        }
-
-        // Erőszakos játékos: durva eventek
-        if (morality <= -3) {
-            int pick = random.nextInt(3);
-            switch (pick) {
-                case 0: new GlitchEventView().execute();        break;
-                case 1: new SchizophreniaEventView().execute(); break;
-                case 2: new MemoryDumpEventView().execute();    break;
-            }
-            return;
-        }
-
-        // Közepesen sötét
-        if (morality <= 0) {
+        // Below threshold
+        if (morality <= threshold) {
             int pick = random.nextInt(4);
             switch (pick) {
-                case 0: new GlitchEventView().execute();     break;
-                case 2: new MemoryDumpEventView().execute(); break;
-                case 3: new DeviceNameEventView().execute(); break;
+                case 0: new AsciiBrainEventView().execute(); break;
+                case 1: new HeartbeatEventView().execute();  break;
+                case 2: new FakeCrashEventView().execute();  break;
+                case 3: new GlitchEventView().execute();     break;
             }
             return;
         }
 
-        // Humánus játékos: szelíd eventek
-        int pick = random.nextInt(3);
+        // Above threshold
+        int pick = random.nextInt(6);
         switch (pick) {
-            case 0: new WhisperEventView().execute();    break;
-            case 1: new BreathingEventView().execute();  break;
-            case 2: new HeartbeatEventView().execute();  break;
+            case 0: new BrainTeaseEventView().execute();   break;
+            case 1: new MemoryDumpEventView().execute();   break;
+            case 2: new BreathingEventView().execute();    break;
+            case 3: new DeviceNameEventView().execute();   break;
+            case 4: new SchizophreniaEventView().execute(); break;
+            case 5: new WhisperEventView().execute();      break;
         }
     }
 }
