@@ -106,5 +106,9 @@ public class IntroSequenceView {
     System.out.println(TextStyles.DIM + "  " + TextStyles.RESET + TextStyles.CYAN + "  help" + TextStyles.RESET + "               - show this help");
     System.out.println(TextStyles.DIM + "  " + TextStyles.RESET + TextStyles.CYAN + "  exit" + TextStyles.RESET + "               - exit the program");
     System.out.println();
+    System.out.println(TextStyles.DIM + TextStyles.YELLOW + TextStyles.SEP + TextStyles.RESET);
+    System.out.println(TextStyles.BOLD + TextStyles.YELLOW + "  Fullscreen recommended for best experience." + TextStyles.RESET);
+    System.out.println(TextStyles.DIM + TextStyles.YELLOW + TextStyles.SEP + TextStyles.RESET);
+    System.out.println();
   }
 }
