@@ -1,3 +1,5 @@
+
+
 package com.recmode.views;
 
 public class HeartbeatEventView implements RandomEventView {
