@@ -115,7 +115,7 @@ public class StoryNodeRepository {
                 TextStyles.YELLOW + "[RECOVERY FRAGMENT 02]\n" +
                         "Status: unstable\n" +
                         "Source: social memory cluster\n" +
-                        "Reconstruction level: 11%\n" + TextStyles.RESET +
+                        "Reconstruction level: 18%\n" + TextStyles.RESET +
                         "\n" +
                         TextStyles.CYAN + "...signal stabilized...\n" + TextStyles.RESET +
                         "\n" +
@@ -198,7 +198,7 @@ public class StoryNodeRepository {
                 TextStyles.YELLOW + "[RECOVERY FRAGMENT 02A]\n" +
                         "Status: unstable\n" +
                         "Source: emotional response cluster\n" +
-                        "Reconstruction level: 18%\n" + TextStyles.RESET +
+                        "Reconstruction level: 34%\n" + TextStyles.RESET +
                         "\n" +
                         TextStyles.CYAN + "...signal fluctuation detected...\n" + TextStyles.RESET +
                         "\n" +
@@ -316,7 +316,7 @@ public class StoryNodeRepository {
                 TextStyles.YELLOW + "[RECOVERY FRAGMENT 02S]\n" +
                         "Status: unstable\n" +
                         "Source: emotional suppression cluster\n" +
-                        "Reconstruction level: 18%\n" + TextStyles.RESET +
+                        "Reconstruction level: 34%\n" + TextStyles.RESET +
                         "\n" +
                         TextStyles.CYAN + "...signal stabilized...\n" + TextStyles.RESET +
                         "\n" +
@@ -437,7 +437,7 @@ public class StoryNodeRepository {
                 TextStyles.YELLOW + "[RECOVERY FRAGMENT 02C]\n" +
                         "Status: unstable\n" +
                         "Source: behavioral masking cluster\n" +
-                        "Reconstruction level: 18%\n" + TextStyles.RESET +
+                        "Reconstruction level: 34%\n" + TextStyles.RESET +
                         "\n" +
                         TextStyles.CYAN + "...signal stabilized...\n" + TextStyles.RESET +
                         "\n" +
@@ -551,7 +551,7 @@ public class StoryNodeRepository {
                 TextStyles.YELLOW + "[RECOVERY FRAGMENT 03]\n" +
                         "Status: unstable\n" +
                         "Source: pre-operation memory cluster\n" +
-                        "Reconstruction level: 21%\n" + TextStyles.RESET +
+                        "Reconstruction level: 67%\n" + TextStyles.RESET +
                         "\n" +
                         TextStyles.CYAN + "...reconstruction stabilized...\n" + TextStyles.RESET +
                         "\n" +
@@ -642,7 +642,7 @@ public class StoryNodeRepository {
                 TextStyles.YELLOW + "[RECOVERY FRAGMENT 03C]\n" +
                         "Status: unstable\n" +
                         "Source: interpersonal conflict cluster\n" +
-                        "Reconstruction level: 24%\n" + TextStyles.RESET +
+                        "Reconstruction level: 75%\n" + TextStyles.RESET +
                         "\n" +
                         TextStyles.CYAN + "...signal coherence fluctuating...\n" + TextStyles.RESET +
                         "\n" +
@@ -737,7 +737,7 @@ public class StoryNodeRepository {
                 TextStyles.YELLOW + "[RECOVERY FRAGMENT 03B]\n" +
                         "Status: unstable\n" +
                         "Source: interpersonal bonding cluster\n" +
-                        "Reconstruction level: 24%\n" + TextStyles.RESET +
+                        "Reconstruction level: 75%\n" + TextStyles.RESET +
                         "\n" +
                         TextStyles.CYAN + "...signal coherence improving...\n" + TextStyles.RESET +
                         "\n" +
@@ -839,7 +839,7 @@ public class StoryNodeRepository {
                 TextStyles.YELLOW + "[RECOVERY FRAGMENT 04]\n" +
                         "Status: unstable\n" +
                         "Source: combat memory cluster\n" +
-                        "Reconstruction level: 37%\n" + TextStyles.RESET +
+                        "Reconstruction level: 86%\n" + TextStyles.RESET +
                         "\n" +
                         TextStyles.CYAN + "...high stress reconstruction detected...\n" + TextStyles.RESET +
                         "\n" +
@@ -952,7 +952,7 @@ public class StoryNodeRepository {
                 TextStyles.RED + "[RECOVERY FRAGMENT 04S]\n" +
                         "Status: critical\n" +
                         "Source: high stress combat cluster\n" +
-                        "Reconstruction level: 42%\n" + TextStyles.RESET +
+                        "Reconstruction level: 90%\n" + TextStyles.RESET +
                         "\n" +
                         TextStyles.CYAN + "...adrenal response detected...\n" + TextStyles.RESET +
                         "\n" +
@@ -1070,7 +1070,7 @@ public class StoryNodeRepository {
                 TextStyles.RED + "[RECOVERY FRAGMENT 04H]\n" +
                         "Status: critical\n" +
                         "Source: threat assessment cluster\n" +
-                        "Reconstruction level: 43%\n" + TextStyles.RESET +
+                        "Reconstruction level: 90%\n" + TextStyles.RESET +
                         "\n" +
                         TextStyles.CYAN + "...stress response escalating...\n" + TextStyles.RESET +
                         "\n" +
@@ -1185,7 +1185,7 @@ public class StoryNodeRepository {
                 TextStyles.CYAN + "[RECOVERY FRAGMENT 04C]\n" +
                         "Status: critical\n" +
                         "Source: command verification cluster\n" +
-                        "Reconstruction level: 43%\n" + TextStyles.RESET +
+                        "Reconstruction level: 90%\n" + TextStyles.RESET +
                         "\n" +
                         TextStyles.CYAN + "...communication interference detected...\n" + TextStyles.RESET +
                         "\n" +
@@ -1309,7 +1309,7 @@ public class StoryNodeRepository {
                 TextStyles.RED + TextStyles.BOLD + "[RECOVERY FRAGMENT 05]\n" +
                         "Status: heavily corrupted\n" +
                         "Source: post-trauma memory cluster\n" +
-                        "Reconstruction level: 51%\n" + TextStyles.RESET +
+                        "Reconstruction level: 98%\n" + TextStyles.RESET +
                         "\n" +
                         TextStyles.CYAN + "...warning: severe neural degradation detected...\n" + TextStyles.RESET +
                         "\n" +

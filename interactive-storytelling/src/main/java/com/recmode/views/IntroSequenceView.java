@@ -106,6 +106,5 @@ public class IntroSequenceView {
     System.out.println(TextStyles.DIM + "  " + TextStyles.RESET + TextStyles.CYAN + "  help" + TextStyles.RESET + "               - show this help");
     System.out.println(TextStyles.DIM + "  " + TextStyles.RESET + TextStyles.CYAN + "  exit" + TextStyles.RESET + "               - exit the program");
     System.out.println();
-    Sleep.run(2000);
   }
 }

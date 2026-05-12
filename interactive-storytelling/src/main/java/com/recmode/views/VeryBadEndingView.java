@@ -111,7 +111,7 @@ public class VeryBadEndingView implements EndingView{
             "\n" +
             TextStyles.RED + "...connection terminated...\n" + TextStyles.RESET;
 
-        typeWriterEffect.print(art, 3);
-        typeWriterEffect.print(text, 35);
+        typeWriterEffect.print("  " + art.replace("\n", "\n  "), 3);
+        typeWriterEffect.print("  " + text.replace("\n", "\n  "), 35);
     }
 }

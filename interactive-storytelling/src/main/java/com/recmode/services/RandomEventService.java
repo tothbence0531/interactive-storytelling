@@ -9,6 +9,12 @@ public class RandomEventService {
     private final Random random = new Random();
 
     public void trigger(ReadOnlyPlayerState state) {
+
+        // if (true) {
+        //     pickEvent(0, 0); // DEBUG
+        //     return;
+        // }
+
         int morality = state.getHumanity() - state.getViolence();
         int truth = state.getTruth();
 
@@ -26,6 +32,13 @@ public class RandomEventService {
     }
 
     private void pickEvent(int morality, int truth) {
+
+        // DEBUG
+        // if (true) {
+        //     new MemoryDumpEventView().execute();
+        //     return;
+        // }
+
         // Extrém truth: mindig brain event
         if (Math.abs(truth) >= 3) {
             if (random.nextBoolean()) new BrainTeaseEventView().execute();
@@ -49,7 +62,6 @@ public class RandomEventService {
             int pick = random.nextInt(4);
             switch (pick) {
                 case 0: new GlitchEventView().execute();     break;
-                case 1: new QuickPopupEventView().execute(); break;
                 case 2: new MemoryDumpEventView().execute(); break;
                 case 3: new DeviceNameEventView().execute(); break;
             }
