@@ -3,6 +3,11 @@ package com.recmode.daos;
 import com.recmode.models.Choice;
 import com.recmode.models.StoryNode;
 import com.recmode.utils.TextStyles;
+import com.recmode.views.EndingView;
+import com.recmode.views.VeryBadEndingView;
+import com.recmode.views.GoodEndingView;
+import com.recmode.views.VillainEndingView;
+import com.recmode.views.BadEndingView;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -16,46 +21,11 @@ import java.util.Map;
  */
 public class StoryNodeRepository {
 
-    private static final String ASCII_ENDING_PRESERVED = """
-         
-         
-         _________________________
-        ||                       ||    archive intact
-        ||       [▆▆▆▆▆▆▆]       ||    clarity restored
-        ||       | o   o |       ||    PRESERVED
-        ||       |___▲___|       ||    [ THE TRUTH KEPT ]
-        ||_______________________||""";
-
-    private static final String ASCII_ENDING_REWRITTEN = """
-           
-           
-           /\\             /\\
-          /  \\___________/  \\      cognition weaponized
-         /   /_/\\     /\\_\\   \\     REWRITTEN
-         |  | <  👁️  > |  |     SYSTEM ACCESS
-         \\   \\_\\/_____\\/_/   /     [ OVERRIDING... ]
-          \\_________________/""";
-
-    private static final String ASCII_ENDING_LAST_VOICE = """
-          
-          
-          _______________________
-         |  __________           |    grief laid bare
-         | | (O)  (O) |          |    THE LAST VOICE
-         | |  .----.  |  v . .   |    [ recording ends ]
-         | |__|____|__|__________|
-         '-----------------------'""";
-
-    private static final String ASCII_ENDING_UNCERTAIN = """
-               
-               
-               .-------.           
-          ?   /   ___   \\   ?      gaps in the record
-             |   | ? |   |         UNCERTAIN GRIEF
-          ~  \\   '---'   /  ~      [ truth unknown ]
-             .`---------'.         
-            /___________\\""";
-
+        private static EndingView vbEndingView = new VeryBadEndingView();
+        private static EndingView gEndingView = new GoodEndingView();
+        private static EndingView bEndingView = new BadEndingView();
+        private static EndingView vEndingView = new VillainEndingView();
+        
     private StoryNodeRepository() {
     }
 
@@ -1626,7 +1596,8 @@ public class StoryNodeRepository {
                         "\"Welcome back.\"\n" +
                         "\n" +
                         TextStyles.GREEN + TextStyles.BOLD + "[ENDING REACHED: PRESERVED]\n" + TextStyles.RESET,
-                ASCII_ENDING_PRESERVED,
+                gEndingView,
+                "",
                 Collections.emptyList(),
                 0, 0, 0
         ));
@@ -1772,7 +1743,8 @@ public class StoryNodeRepository {
                         "a locked door unlocks.\n" +
                         "\n" +
                         TextStyles.RED + TextStyles.BOLD + "[ENDING REACHED: REWRITTEN]\n" + TextStyles.RESET,
-                ASCII_ENDING_REWRITTEN,
+                        vEndingView,
+                "",
                 Collections.emptyList(),
                 0, 0, 0
         ));
@@ -1924,7 +1896,8 @@ public class StoryNodeRepository {
                         "For the first time since waking, you wish the recovery had failed.\n" +
                         "\n" +
                         TextStyles.RED + TextStyles.BOLD + "[ENDING REACHED: THE LAST VOICE]\n" + TextStyles.RESET,
-                ASCII_ENDING_LAST_VOICE,
+                vbEndingView,
+                "",
                 Collections.emptyList(),
                 0, 0, 0
         ));
@@ -2022,7 +1995,8 @@ public class StoryNodeRepository {
                         TextStyles.CYAN + "...partial restoration complete...\n" + TextStyles.RESET +
                         "\n" +
                         TextStyles.RED + TextStyles.BOLD + "[ENDING REACHED: UNCERTAIN GRIEF]\n" + TextStyles.RESET,
-                ASCII_ENDING_UNCERTAIN,
+                bEndingView,
+                "",
                 Collections.emptyList(),
                 0, 0, 0
         ));
