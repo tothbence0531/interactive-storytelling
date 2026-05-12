@@ -1,5 +1,6 @@
 package com.recmode.services;
 
+import com.recmode.utils.ClearTerminal;
 import com.recmode.views.NodeView;
 
 /**
@@ -21,8 +22,10 @@ public class OpenService {
      * If nodeId is empty, it opens the current node
      */
     public void openNode(String nodeId) {
+        ClearTerminal.run();
         if (nodeId == null || nodeId.isBlank()) {
             nodeEngine.resetViewing();
+            nodeEngine.setCurrentNodeOpened(true); 
             nodeView.displayNode(nodeEngine.getCurrentNode(), true, null);
             return;
         }
@@ -43,6 +46,9 @@ public class OpenService {
         nodeEngine.openNode(id);
         String choiceMade = nodeEngine.getChoiceMadeAt(id);
         nodeView.displayNode(nodeEngine.getViewingNode(), isCurrent, choiceMade);
-    }   
 
+        if (isCurrent) {
+            nodeEngine.setCurrentNodeOpened(true);  
+        }
+    }   
 }
