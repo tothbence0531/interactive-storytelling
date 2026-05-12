@@ -34,7 +34,7 @@ public class NodeView {
       System.out.println();
     }
 
-    typeWriterEffect.print("  " + node.getText().replace("\n", "\n  "), 35);
+    typeWriterEffect.print("  " + node.getText().replace("\n", "\n  "), 0);
     System.out.println();
 
       if (ending && ascii != null && !ascii.isBlank()) {
@@ -43,7 +43,7 @@ public class NodeView {
       }
 
       if (ending) {
-      displayEnding();
+      displayEnding(node);
       return;
     }
 
@@ -85,8 +85,11 @@ public class NodeView {
     System.out.println();
   }
 
-  private void displayEnding() {
+  private void displayEnding(StoryNode node) {
     System.out.println();
+
+    node.getEndingView().displayScene();
+
     System.out.println(TextStyles.BOLD + TextStyles.YELLOW + "  [ GAME OVER ]" + TextStyles.RESET);
     System.out.println(TextStyles.DIM + "  Type 'exit' to leave, or 'list' to review your journey." + TextStyles.RESET);
     System.out.println();
