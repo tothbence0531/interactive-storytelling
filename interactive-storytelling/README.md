@@ -121,3 +121,11 @@ The structure may evolve based on the depth of the logic that will change overti
  - Peer Review: The code has been reviewed by at least one other developer and feedback has been incorporated.
  - Merge Ready: The feature is ready to be merged into the main branch without conflicts. Any merge conflicts are resolved before completion.
  - Approval: The feature is approved by the relevant stakeholders and is confirmed to meet the desired quality standards.
+
+## Demo
+
+### Working System
+ - https://www.youtube.com/watch?v=hCATCZ8gI7k
+
+### Additional Features
+ - https://www.youtube.com/playlist?list=PLcajtT3iiCyDXmJ7lQ__id60mGBUaW2F4
