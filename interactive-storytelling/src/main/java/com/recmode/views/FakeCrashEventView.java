@@ -45,14 +45,10 @@ public class FakeCrashEventView implements RandomEventView {
   }
 
     private ProcessBuilder getWindowsTerminal(String command) {
-        // Windows Terminal (modern), cmd, PowerShell sorrendben
         String[][] terminals = {
-            // Windows Terminal (wt.exe) - Win10/11 újabb verziókon
-            {"wt.exe", "cmd", "/c", command + " & pause"},
-            // Klasszik cmd
-            {"cmd", "/c", "start", "cmd", "/k", command + " & timeout 3 & exit"},
-            // PowerShell
-            {"powershell", "-Command", "Start-Process cmd -ArgumentList '/k," + command + "'"}
+            {"wt.exe", "cmd", "/c", command},
+            {"cmd", "/c", "start", "cmd", "/c", command},
+            {"powershell", "-Command", "Start-Process cmd -ArgumentList '/c," + command + "'"}
         };
 
         for (String[] terminal : terminals) {
@@ -61,8 +57,7 @@ public class FakeCrashEventView implements RandomEventView {
             }
         }
 
-        // cmd mindig elérhető Windowson, fallback
-        return new ProcessBuilder("cmd", "/c", "start", "cmd", "/k", command);
+        return new ProcessBuilder("cmd", "/c", "start", "cmd", "/c", command);
     }
 
     private ProcessBuilder getMacTerminal(String command) {
@@ -162,20 +157,18 @@ public class FakeCrashEventView implements RandomEventView {
     }
 
     private String buildWindowsScaryCommand() {
-        // Windows CMD-ben nincs printf, de van PowerShell
-        return "powershell -Command \"" +
-              "$chars = '0123456789ABCDEF!@#$%^&*'; " +
-              "$w = $Host.UI.RawUI.WindowSize.Width; " +
-              "$h = $Host.UI.RawUI.WindowSize.Height; " +
-              "while($true) { " +
-              "  $x = Get-Random -Max $w; " +
-              "  $y = Get-Random -Max $h; " +
-              "  $c = $chars[(Get-Random -Max $chars.Length)]; " +
-              "  $colors = @('Red','Green','Yellow','Cyan','Magenta','White'); " +
-              "  $col = $colors[(Get-Random -Max $colors.Length)]; " +
-              "  [Console]::SetCursorPosition($x, $y); " +
-              "  Write-Host $c -ForegroundColor $col -NoNewline; " +
-              "  Start-Sleep -Milliseconds 10; " +
-              "}\"";
+        return "$chars = '0123456789ABCDEF!@#$%^&*'; " +
+            "$w = $Host.UI.RawUI.WindowSize.Width; " +
+            "$h = $Host.UI.RawUI.WindowSize.Height; " +
+            "$end = (Get-Date).AddSeconds(3); " +
+            "[Console]::CursorVisible = $false; " +
+            "while ((Get-Date) -lt $end) { " +
+            "  $x = Get-Random -Max $w; " +
+            "  $y = Get-Random -Max $h; " +
+            "  $c = $chars[(Get-Random -Max $chars.Length)]; " +
+            "  [Console]::SetCursorPosition($x, $y); " +
+            "  [Console]::Write($c); " +
+            "} " +
+            "exit";
     }
 }
