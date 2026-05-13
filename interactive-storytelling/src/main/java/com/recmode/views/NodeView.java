@@ -34,7 +34,7 @@ public class NodeView {
       System.out.println();
     }
 
-    typeWriterEffect.print("  " + node.getText().replace("\n", "\n  "), 25);
+    typeWriterEffect.print("  " + node.getText().replace("\n", "\n  "), 0);
     System.out.println();
 
       if (ending && ascii != null && !ascii.isBlank()) {

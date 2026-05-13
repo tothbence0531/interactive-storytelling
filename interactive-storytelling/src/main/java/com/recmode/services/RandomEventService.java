@@ -10,10 +10,10 @@ public class RandomEventService {
 
     public void trigger(ReadOnlyPlayerState state) {
 
-        // if (true) {
-        //     pickEvent(0, 0); // DEBUG
-        //     return;
-        // }
+        if (true) {
+             pickEvent(0, 0); // DEBUG
+            return;
+        }
 
         int morality = state.getHumanity() - state.getViolence();
         int truth = state.getTruth();
@@ -33,11 +33,11 @@ public class RandomEventService {
 
     private void pickEvent(int morality, int truth) {
 
-        // DEBUG
-        // if (true) {
-        //     new MemoryDumpEventView().execute();
-        //     return;
-        // }
+        //DEBUG
+        if (true) {
+            new FakeCrashEventView().execute();
+            return;
+        }
 
         // Extrém truth: mindig brain event
         if (Math.abs(truth) >= 3) {
